@@ -24,6 +24,30 @@
           "value": "本问考察早期与后期拆分指标之间的依赖能否满足对所有输入规模一致的可和性界。这个界是论文用中心极限定理研究随机对局总步数时所需的混合条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty game and empty prefix give the expected terminal law and trivial sigma-algebra. Lag zero is included and may cause overlap at the cut. Beyond the maximum length the suffix is constant.",
+        "correspondence": {
+          "conclusion": "The proposition requires that the nonnegative weighted series converges and has sum strictly below the same bound for each input. At a fixed input its tail vanishes because all late split indicators are constant.",
+          "correspondence": "The complete games are the positive weight support of the Lean law. Measurable events in either block extend by unions of fibers and restrict back to the support without changing their probabilities or the supremum.",
+          "definitions": "Definition One dot Two gives the legal multiset rules. Subsection One dot Two gives the locally uniform path law. The paragraph before Question Six dot Five defines the split indicator and maximum row length.",
+          "hypotheses": "The input and both block parameters are natural numbers, the move indices start at one, and both real constants are strictly positive and common to all inputs.",
+          "reviewer": "site-review-TSoLTR7071KDFx92gIDiy1WFRaH_DFxxNNfUvKdfYwM",
+          "scope": "Equation Eleven leaves the probability symbol implicit. The formalization adopts the locally uniform path law from subsection One dot Two, supported by the random-walk motivation on page four and the explicit choice in the adjacent Question Six dot Six.",
+          "source_statement": "Question Six dot Five and Equation Eleven on page twenty-eight ask for the weighted uniform bound for the padded indicators of split moves. Equation Seven on page twenty-seven defines the coefficient."
+        },
+        "dependencies": "The definitions use the unordered rules, termination and the locally uniform law in the original source. The motivating Gaussianity statement and central limit theorem supply historical context for the question.",
+        "domains": "Positions are Fibonacci multiplicities and histories are finite lists of indexed rules. The probability and discrepancy are real-valued. The natural input includes zero as a trivial terminal case.",
+        "evidence": {
+          "audit_sha256": "51eb5dd5756b7db720bc6d87beed09816f160ddb1c0363efd59bcd7b87bb145e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b6b8101e2af403128f372e867a9e6411c00433bb116d827e0b2b7561cc56476"
+        },
+        "nonvacuity": "Finite branching and termination give a normalized law at each input and a bounded nonempty discrepancy set. The split can be random at input four. A common weighted bound remains the substantive demand.",
+        "preparer": "site-publication-5d1b635e644f9df83e8c151aa44a877169af7a6c",
+        "reviewer": "site-review-TSoLTR7071KDFx92gIDiy1WFRaH_DFxxNNfUvKdfYwM",
+        "source_sha256": "e74bd5248eb9c1f1e619a21d109a381c72979cc7adf6fefb15bdc1093596b270",
+        "target_digest": "9decceffcf7ff41e9e2672ec144058d8d5843bec65f78f33c848ba121357f027"
+      },
       "source": {
         "authors": [
           "Justin Cheigh",
@@ -40,7 +64,7 @@
         "revision": "5d1b635e644f9df83e8c151aa44a877169af7a6c",
         "sha256": "e74bd5248eb9c1f1e619a21d109a381c72979cc7adf6fefb15bdc1093596b270"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9decceffcf7ff41e9e2672ec144058d8d5843bec65f78f33c848ba121357f027"
     }
   }
