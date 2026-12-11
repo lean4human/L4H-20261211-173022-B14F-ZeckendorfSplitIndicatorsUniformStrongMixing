@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial map gives the empty multiset at zero input. At input one it gives a singleton with no applicable rule. Index zero is unused.",
+      "clause": "fibonacci-initial-position",
+      "conclusion": "The initial map assigns the input to index one and zero to every other index. The move and history types carry precisely the information required by the published game.",
+      "definitions": "A position maps each index to its multiplicity. A move records its kind and index, and a history is a list of these records.",
+      "dependencies": "The indexing convention fixes the interpretation of the transitions. The initial multiplicities are encoded directly and require no recurrence computation.",
+      "hypotheses": "The manuscript uses the unordered multiset game with initial Fibonacci values one and two and the usual recurrence on positive indices.",
+      "nonvacuity": "Every natural input gives a specified starting position. For example input two admits the first combine move and the resulting terminal position.",
+      "quantifiers": "For each natural input the model starts with exactly that many copies of the first Fibonacci number. Positive indices label increasing Fibonacci values.",
+      "scope_and_credit": "Section One and Definition One dot Two give the convention and multiset game, crediting the original game of Baird-Smith, Epstein, Flint, and Miller.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Combining at index one outputs the second term. Splitting is enabled from index two, where it outputs the first and third terms. Natural subtraction respects the required multiplicities.",
+      "clause": "legal-moves",
+      "conclusion": "The advance map subtracts the input multiplicities and adds the term at the next index. A split also adds the term two indices lower, with index one used for the split at index two.",
+      "definitions": "The Boolean distinguishes splits from combines. A combine at index one consumes two copies of the first term. A split consumes two copies of its indexed term.",
+      "dependencies": "The four Fibonacci identities preserve the total starting value on all reachable positions. Each available rule and index produces one element of the finite set of legal moves.",
+      "hypotheses": "Identical input indices require at least two copies and distinct input indices require one of each. A positive input index cannot exceed the starting value because its Fibonacci value is at least that index.",
+      "nonvacuity": "Input two reaches a combine at index one. At input four, two such combines make the split at index two legal. The two move families are both represented.",
+      "quantifiers": "Each rule is indexed by its upper input index for combines and its repeated input index for splits. The finite candidate set covers every such index reachable at a fixed input.",
+      "scope_and_credit": "Definition One dot Two and subsection One dot Two give the unordered rules and classify the repeated first term as a combine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty history has unit weight at a terminal start. An illegal step forces zero weight permanently, and a legal history ending before termination also gets zero weight.",
+      "clause": "complete-games-and-path-law",
+      "conclusion": "On a complete legal history the fold yields the displayed product of reciprocal branching counts. Histories outside the complete game space have weight zero.",
+      "definitions": "The fold tracks the position and multiplies the accumulated weight by the reciprocal of the current branching count. Event probability is the sum of supported game weights.",
+      "dependencies": "Finiteness follows from termination and finite branching. A decreasing lexicographic measure consists of the token count, the sum of token indices, and the number of copies of the second Fibonacci term.",
+      "hypotheses": "The history must use only legal moves and end at a state with no legal moves to have positive weight. At a legal choice the branching count is positive.",
+      "nonvacuity": "For a fixed input the game tree is finite and has a complete history. Each nonterminal node distributes its mass over its legal children and terminal masses sum to one.",
+      "quantifiers": "At every step of each finite history, the next choice is made uniformly over the legal rules and indices at its current position.",
+      "scope_and_credit": "Subsection One dot Two defines the locally uniform path law. This is the reading supported by the motivation and by the explicit measure in Question Six dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is excluded from both observable blocks and its Lean value is false. Every index beyond the maximum complete game length is constant on the support.",
+      "clause": "split-indicators",
+      "conclusion": "A present split gives the value one and a present combine or an absent move gives the value zero, as in the paragraph preceding Question Six dot Five.",
+      "definitions": "An index in a game is one-based in the manuscript. The list lookup uses the index less one, and the Boolean stored in the move is true exactly for splits.",
+      "dependencies": "Move classification uses the same Boolean as the transition rule. Finite game length determines where the padding begins on each history.",
+      "hypotheses": "Games in the original sample space are complete histories of the unordered rules. Shorter histories have value zero at all subsequent move indices.",
+      "nonvacuity": "At input four a split can occur as the third move, whereas the game using a consecutive combine as its second move already ends after that move.",
+      "quantifiers": "The split variable is defined for each positive move index and each complete game at a fixed input.",
+      "scope_and_credit": "The authors introduce this padded triangular array on page twenty-eight and use it to study the length through the number of split moves.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cut zero the prefix generates the trivial sigma-algebra. Lag zero can share the cut variable. If the suffix begins after the longest game, every suffix variable is constant on the support.",
+      "clause": "strong-mixing-coefficient",
+      "conclusion": "Restricting a determined event to the support gives a measurable event. Every such support event extends by taking the union of its observable fibers in the full history space. The event probabilities and their intersections are preserved, so the supremum uses exactly the published discrepancies.",
+      "definitions": "Determination by a block means event membership is constant on histories with identical values on that block. The prefix starts at one and ends at the cut. The suffix starts at the cut plus lag subject to an index of at least one.",
+      "dependencies": "The tail can extend over all positive indices, because adjoining variables constantly zero on the support preserves the generated sigma-algebra there. Both event blocks use the same path law.",
+      "hypotheses": "The probability has finite support on the complete games. Each event in a generated sigma-algebra on that sample space is a union of the finitely many observable patterns.",
+      "nonvacuity": "An empty event yields discrepancy zero, and normalized event probabilities bound all discrepancies. At input four the third split indicator is genuinely random and can belong to both blocks at lag zero.",
+      "quantifiers": "For each input and nonnegative lag the definition ranges over every nonnegative cut and all events measurable with respect to the corresponding two blocks.",
+      "scope_and_credit": "Equation Seven in the cited central limit theorem takes the supremum over sigma-algebra events. Fixed patterns are atoms of these sigma-algebras. Question Six dot Six separately asks about prescribed patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For lags exceeding the maximum game length every suffix is trivial on the support, so the coefficient is zero. The term at lag zero is included with quadratic weight one.",
+      "clause": "uniform-summability",
+      "conclusion": "The target asserts summability and the strict inequality for the sum with the same bound for every input. This is the affirmative direction of Equation Eleven.",
+      "definitions": "Each term is the square of one plus the lag times the mixing coefficient raised to the parameter divided by four plus that parameter. The target uses real powers for the latter factor.",
+      "dependencies": "The explicit Summable conjunct preserves the ordinary series meaning in Lean and follows for each fixed input from the finite game length and the positive exponent.",
+      "hypotheses": "Both constants are strictly positive, so the real exponent is positive and has a positive denominator. There are no additional restrictions on the input or on the maximum game length.",
+      "nonvacuity": "Finite support in the lag makes each individual series summable. The existence of a common bound over all inputs and a single shared exponent parameter is the remaining uniform requirement.",
+      "quantifiers": "One positive real exponent parameter and one positive real upper bound must work uniformly for all natural inputs. The series is indexed by every nonnegative integer lag.",
+      "scope_and_credit": "Question Six dot Five asks for the weighted mixing estimate. The Gaussian limit is the motivating application in the source paper, and the cited central limit theorem is due to Ekström.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b6b8101e2af403128f372e867a9e6411c00433bb116d827e0b2b7561cc56476",
+  "repository": "lean4human/L4H-20261211-173022-B14F-ZeckendorfSplitIndicatorsUniformStrongMixing",
+  "reviewer_operation": "site-review-TSoLTR7071KDFx92gIDiy1WFRaH_DFxxNNfUvKdfYwM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewed clauses cover the starting configuration, every legal rule, the complete history weights, the padded split indicators, the two measurable event blocks and their strong mixing discrepancy, and the positive constants and strict uniform series bound. The proof obligation is Equation Eleven for the locally uniform law. The formula uses arbitrary measurable events as in Equation Seven. The full-space Gaussian limit and the separately stated polynomial decorrelation question have their own mathematical conclusions.",
+  "source_digest": "e74bd5248eb9c1f1e619a21d109a381c72979cc7adf6fefb15bdc1093596b270",
+  "target_id": "proposition"
+}
